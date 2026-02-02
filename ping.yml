@@ -1,0 +1,15 @@
+cat > ping.yml << 'EOF'
+---
+- name: Ping test playbook
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: Ping all hosts
+      ping:
+      register: ping_result
+    
+    - name: Display ping result
+      debug:
+        msg: "Host {{ inventory_hostname }} is reachable"
+      when: ping_result is succeeded
+EOF
